@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino POS Systems Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            margin: 1%;
+            padding-bottom: 60px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 1%;
+        }
+        
+        .header h1 {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .header p {
+            font-size: 0.85em;
+            opacity: 0.95;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 1%;
+            margin-bottom: 1%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px 8px;
+            background: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            color: #667eea;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 1%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.1em;
+            color: #667eea;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #667eea;
+            font-weight: 600;
+        }
+        
+        .card {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        
+        .card h3 {
+            font-size: 0.95em;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        
+        .card p, .card li {
+            font-size: 0.85em;
+            line-height: 1.5;
+            color: #555;
+        }
+        
+        .card ul {
+            margin-left: 18px;
+            margin-top: 6px;
+        }
+        
+        .card li {
+            margin-bottom: 4px;
+        }
+        
+        .price-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        
+        .feature-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .feature-item::before {
+            content: "✓";
+            background: #667eea;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85em;
+            flex-shrink: 0;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 8px;
+            font-size: 0.85em;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.8em;
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 8px 6px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.75em;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛒 Filipino POS Systems Guide 2026</h1>
+        <p>Complete guide para sa pagsimula ng POS business sa Pilipinas</p>
+    </div>
+    
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab(0)">Overview</button>
+        <button class="tab-btn" onclick="showTab(1)">Top Systems</button>
+        <button class="tab-btn" onclick="showTab(2)">Hardware</button>
+        <button class="tab-btn" onclick="showTab(3)">Comparison</button>
+        <button class="tab-btn" onclick="showTab(4)">Industry</button>
+        <button class="tab-btn" onclick="showTab(5)">Integration</button>
+        <button class="tab-btn" onclick="showTab(6)">Setup</button>
+        <button class="tab-btn" onclick="showTab(7)">Troubleshoot</button>
+        <button class="tab-btn" onclick="showTab(8)">BIR Req</button>
+        <button class="tab-btn" onclick="showTab(9)">BIR Process</button>
+        <button class="tab-btn" onclick="showTab(10)">Analytics</button>
+        <button class="tab-btn" onclick="showTab(11)">Pricing</button>
+        <button class="tab-btn" onclick="showTab(12)">Tips</button>
+    </div>
+    
+    <!-- Tab 0: Overview -->
+    <div class="content-section active">
+        <h2 class="section-title">Ano ang POS System?</h2>
+        <div class="card">
+            <h3>Point of Sale (POS) System</h3>
+            <p>Ang POS system ay isang kombinasyon ng hardware at software na ginagamit para sa transactions sa negosyo. Ito ay nakakatulong sa inventory management, sales tracking, at customer management.</p>
+        </div>
+        
+        <div class="card">
+            <h3>Bakit Kailangan ng POS sa 2026?</h3>
+            <ul>
+                <li>BIR Compliance - CRM at sales invoice requirements</li>
+                <li>Inventory Tracking - Real-time stock monitoring</li>
+                <li>Sales Analytics - Data-driven business decisions</li>
+                <li>Customer Management - Loyalty programs at CRM</li>
+                <li>Multiple Payment Options - Cash, card, e-wallet, QR</li>
+                <li>Cloud-Based Reporting - Access kahit saan</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>2026 Trend:</strong> Maraming Filipino businesses ay nag-transition na sa cloud-based POS para sa remote monitoring at multi-branch management.
+        </div>
+    </div>
+    
+    <!-- Tab 1: Top Systems -->
+    <div class="content-section">
+        <h2 class="section-title">Top POS Systems sa Pilipinas 2026</h2>
+        
+        <div class="card">
+            <h3>1. PayMongo POS</h3>
+            <p>Leading all-in-one POS solution with payment gateway integration.</p>
+            <div class="feature-list">
+                <div class="feature-item">BIR-compliant receipts at invoicing</div>
+                <div class="feature-item">Accept cards, e-wallets, QR payments</div>
+                <div class="feature-item">Cloud-based inventory management</div>
+                <div class="feature-item">Multi-store support</div>
+            </div>
+            <span class="price-tag">₱0 setup + 2.9% per transaction</span>
+        </div>
+        
+        <div class="card">
+            <h3>2. Posible POS</h3>
+            <p>Filipino-made POS designed for sari-sari stores to restaurants.</p>
+            <div class="feature-list">
+                <div class="feature-item">Offline mode capability</div>
+                <div class="feature-item">Tagalog interface option</div>
+                <div class="feature-item">SMS notifications</div>
+                <div class="feature-item">Low-cost hardware bundles</div>
+            </div>
+            <span class="price-tag">₱3,999 - ₱15,999</span>
+        </div>
+        
+        <div class="card">
+            <h3>3. Bux POS</h3>
+            <p>Cloud POS with strong F&B focus and delivery integration.</p>
+            <div class="feature-list">
+                <div class="feature-item">GrabFood, Foodpanda integration</div>
+                <div class="feature-item">Kitchen display system</div>
+                <div class="feature-item">Table management</div>
+                <div class="feature-item">Customer loyalty program</div>
+            </div>
+            <span class="price-tag">₱1,999/month</span>
+        </div>
+        
+        <div class="card">
+            <h3>4. Loyverse POS</h3>
+            <p>Free POS software popular sa small retailers.</p>
+            <div class="feature-list">
+                <div class="feature-item">100% Free basic version</div>
+                <div class="feature-item">Android/iOS compatible</div>
+                <div class="feature-item">Employee management</div>
+                <div class="feature-item">Multiple device sync</div>
+            </div>
+            <span class="price-tag">FREE (Premium ₱999/mo)</span>
+        </div>
+        
+        <div class="card">
+            <h3>5. Lightspeed Retail</h3>
+            <p>Enterprise-grade POS for larger Philippine businesses.</p>
+            <div class="feature-list">
+                <div class="feature-item">Advanced analytics dashboard</div>
+                <div class="feature-item">E-commerce integration</div>
+                <div class="feature-item">Supplier management</div>
+                <div class="feature-item">Multi-currency support</div>
+            </div>
+            <span class="price-tag">₱3,500 - ₱8,500/month</span>
+        </div>
+    </div>
+    
+    <!-- Tab 2: Hardware Deep Dive -->
+    <div class="content-section">
+        <h2 class="section-title">Hardware Deep Dive</h2>
+        
+        <div class="card">
+            <h3>POS Terminal / Tablet</h3>
+            <p><strong>Minimum Specifications (2026):</strong></p>
+            <ul>
+                <li>Processor: Intel Celeron J4125 or equivalent / ARM Cortex-A53</li>
+                <li>RAM: 4GB minimum, 8GB recommended</li>
+                <li>Storage: 64GB SSD/eMMC minimum</li>
+                <li>Screen: 10-15 inch touchscreen, capacitive</li>
+                <li>OS: Windows 10/11, Android 9+, or iOS 14+</li>
+                <li>Connectivity: WiFi 5, Ethernet port, Bluetooth 4.2+</li>
+                <li>Ports: USB 2.0+ (minimum 2 ports)</li>
+            </ul>
+            
+            <p><strong>Popular Brands sa Pilipinas:</strong></p>
+            <ul>
+                <li><strong>Sunmi (₱12,000-₱25,000)</strong> - T2 Lite, V2 Pro - All-in-one Android POS</li>
+                <li><strong>AURES (₱18,000-₱35,000)</strong> - Yuno, Sango - Windows-based, durable</li>
+                <li><strong>HP (₱15,000-₱28,000)</strong> - ElitePOS, Engage One - Reliable brand</li>
+                <li><strong>Generic Tablets (₱8,000-₱15,000)</strong> - Samsung Tab, iPad - Budget option</li>
+                <li><strong>PAX (₱10,000-₱22,000)</strong> - A920, A80 - Popular for mobility</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Receipt Printer</h3>
+            <p><strong>Types ng Thermal Printers:</strong></p>
+            <ul>
+                <li><strong>58mm Printers (₱2,500-₱5,000)</strong> - Para sa small receipts, sari-sari stores</li>
+                <li><strong>80mm Printers (₱3,500-₱8,000)</strong> - Standard for retail, restaurants</li>
+                <li><strong>Impact/Dot Matrix (₱6,000-₱15,000)</strong> - For multi-copy forms, delivery</li>
+            </ul>
+            
+            <p><strong>Recommended Brands:</strong></p>
+            <ul>
+                <li><strong>Epson (₱4,500-₱12,000)</strong> - TM-T82, TM-T88 series - Industry standard</li>
+                <li><strong>Star Micronics (₱5,500-₱15,000)</strong> - TSP100, TSP650 - Fast, reliable</li>
+                <li><strong>Xprinter (₱2,500-₱5,000)</strong> - XP-80C, XP-365B - Budget-friendly</li>
+                <li><strong>HOIN (₱2,800-₱6,000)</strong> - HOP-E58, HOP-H58 - Good value</li>
+                <li><strong>Rongta (₱3,200-₱7,000)</strong> - RP80, RP326 - Durable, affordable</li>
+            </ul>
+            
+            <p><strong>Features to Look For:</strong></p>
+            <ul>
+                <li>Auto-cutter function (saves time)</li>
+                <li>USB + Network connectivity</li>
+                <li>Fast print speed (200mm/sec+)</li>
+                <li>ESC/POS command compatible</li>
+                <li>Low noise operation</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Cash Drawer</h3>
+            <p><strong>Standard Specifications:</strong></p>
+            <ul>
+                <li>Size: 410mm x 420mm standard, compact 330mm available</li>
+                <li>Compartments: 5 bill slots, 5-8 coin slots</li>
+                <li>Material: Steel construction, powder-coated</li>
+                <li>Interface: RJ11/RJ12 connection to printer</li>
+                <li>Lock: Key lock with 2+ keys</li>
+            </ul>
+            
+            <p><strong>Price Ranges:</strong></p>
+            <ul>
+                <li><strong>Basic (₱2,000-₱3,500)</strong> - Manual open, steel build</li>
+                <li><strong>Standard (₱3,500-₱5,500)</strong> - Auto-open via printer, removable tray</li>
+                <li><strong>Heavy-duty (₱5,500-₱10,000)</strong> - Reinforced, dual locks, large capacity</li>
+            </ul>
+            
+            <p><strong>Top Brands:</strong> VPOS, Posiflex, APG, MMF, generic China brands</p>
+        </div>
+        
+        <div class="card">
+            <h3>Barcode Scanner</h3>
+            <p><strong>Types Available:</strong></p>
+            <ul>
+                <li><strong>1D Laser Scanner (₱1,500-₱4,000)</strong> - Standard barcodes only</li>
+                <li><strong>2D Imager (₱3,500-₱12,000)</strong> - QR codes, barcodes, screen scanning</li>
+                <li><strong>Wireless Scanner (₱4,500-₱15,000)</strong> - Bluetooth, freedom of movement</li>
+                <li><strong>Presentation Scanner (₱8,000-₱25,000)</strong> - Hands-free, omni-directional</li>
+            </ul>
+            
+            <p><strong>Popular Models:</strong></p>
+            <ul>
+                <li><strong>Honeywell Voyager 1200g (₱3,800)</strong> - Reliable workhorse</li>
+                <li><strong>Symbol LS2208 (₱4,200)</strong> - Industry favorite</li>
+                <li><strong>Inateck BCST-70 (₱2,500)</strong> - Budget 2D scanner</li>
+                <li><strong>Zebra DS2208 (₱5,500)</strong> - 2D imager, very fast</li>
+                <li><strong>Generic wired (₱800-₱1,500)</strong> - Basic pero functional</li>
+            </ul>
+            
+            <p><strong>Key Features:</strong></p>
+            <ul>
+                <li>Scan speed: 100+ scans per second</li>
+                <li>Drop resistance: 1.5m minimum</li>
+                <li>Cable length: 2m for wired models</li>
+                <li>Battery life: 8+ hours for wireless</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Additional Hardware</h3>
+            <p><strong>Customer Display (₱2,500-₱8,000)</strong></p>
+            <ul>
+                <li>VFD Display: ₱2,500-₱4,500 - Green/blue text display</li>
+                <li>LCD Display: ₱4,000-₱8,000 - Color graphics, advertising capable</li>
+                <li>Pole mount or desktop options available</li>
+            </ul>
+            
+            <p><strong>Kitchen Display System - KDS (₱8,000-₱25,000)</strong></p>
+            <ul>
+                <li>15-22 inch touchscreen monitors</li>
+                <li>Waterproof, grease-resistant housing</li>
+                <li>Essential for restaurants/food businesses</li>
+            </ul>
+            
+            <p><strong>Label Printer (₱3,500-₱15,000)</strong></p>
+            <ul>
+                <li>For price tags, product labels, inventory</li>
+                <li>Brands: Zebra, TSC, HPRT, Xprinter</li>
+            </ul>
+            
+            <p><strong>Card Reader/Payment Terminal (₱3,000-₱12,000)</strong></p>
+            <ul>
+                <li>EMV chip card reader</li>
+                <li>Contactless NFC/RFID</li>
+                <li>Often provided by payment processors</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Where to Buy sa Pilipinas</h3>
+            <p><strong>Physical Stores:</strong></p>
+            <ul>
+                <li><strong>Gilmore IT Center, QC</strong> - Largest POS hardware hub</li>
+                <li><strong>Virra Mall, Greenhills</strong> - Wide selection, good prices</li>
+                <li><strong>168 Mall, Binondo</strong> - Budget options, wholesale</li>
+                <li><strong>Provincial IT Malls</strong> - Cebu (Gaisano), Davao (Victoria Plaza)</li>
+            </ul>
+            
+            <p><strong>Online Platforms:</strong></p>
+            <ul>
+                <li>Lazada/Shopee - Easy comparison, buyer protection</li>
+                <li>Authorized dealers' websites - Warranty assured</li>
+                <li>Facebook Marketplace - Used/refurbished options</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Buying Tips:</strong> Always ask for official receipt, warranty card, and test hardware before leaving the store. Mag-research ng reviews online bago bumili.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Complete Hardware Bundles</h3>
+            <p><strong>Starter Pack (₱18,000-₱25,000):</strong></p>
+            <ul>
+                <li>Android tablet or basic terminal</li>
+                <li>58mm thermal printer</li>
+                <li>Basic cash drawer</li>
+                <li>Wired 1D barcode scanner</li>
+            </ul>
+            
+            <p><strong>Standard Pack (₱35,000-₱50,000):</strong></p>
+            <ul>
+                <li>POS terminal with Windows/Android</li>
+                <li>80mm thermal printer with auto-cutter</li>
+                <li>Standard cash drawer</li>
+                <li>2D wireless barcode scanner</li>
+                <li>Customer display</li>
+            </ul>
+            
+            <p><strong>Premium Pack (₱70,000-₱120,000):</strong></p>
+            <ul>
+                <li>High-end POS terminal</li>
+                <li>Fast 80mm printer</li>
+                <li>Heavy-duty cash drawer</li>
+                <li>Presentation scanner</li>
+                <li>Customer display</li>
+                <li>Label printer</li>
+                <li>Payment terminal</li>
+                <li>Backup UPS system</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Tab 3: Software Comparison Matrix -->
+    <div class="content-section">
+        <h2 class="section-title">Software Feature Comparison Matrix</h2>
+        
+        <div class="card">
+            <h3>Core Features Comparison</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>PayMongo</th>
+                    <th>Posible</th>
+                    <th>Bux</th>
+                    <th>Loyverse</th>
+                    <th>Lightspeed</th>
+                </tr>
+                <tr>
+                    <td>Cloud-Based</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Offline Mode</td>
+                    <td>Limited</td>
+                    <td>✓ Full</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Mobile App</td>
+                    <td>iOS/Android</td>
+                    <td>Android</td>
+                    <td>iOS/Android</td>
+                    <td>iOS/Android</td>
+                    <td>iOS/Android</td>
+                </tr>
+                <tr>
+                    <td>BIR Compliance</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>Manual</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Tagalog Interface</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                </tr>
+                <tr>
+                    <td>Multi-Store</td>
+                    <td>✓</td>
+                    <td>Premium</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Inventory Mgmt</td>
+                    <td>Advanced</td>
+                    <td>Basic</td>
+                    <td>Advanced</td>
+                    <td>Advanced</td>
+                    <td>Expert</td>
+                </tr>
+                <tr>
+                    <td>Employee Mgmt</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>Advanced</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h3>Payment & Integration Features</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>PayMongo</th>
+                    <th>Posible</th>
+                    <th>Bux</th>
+                    <th>Loyverse</th>
+                    <th>Lightspeed</th>
+                </tr>
+                <tr>
+                    <td>Credit/Debit Cards</td>
+                    <td>Built-in</td>
+                    <td>Integration</td>
+                    <td>Integration</td>
+                    <td>Integration</td>
+                    <td>Integration</td>
+                </tr>
+                <tr>
+                    <td>GCash/Maya</td>
+                    <td>✓ Native</td>
+                    <td>✓ QR</td>
+                    <td>✓</td>
+                    <td>Manual</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>QR Payment</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>Add-on</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>E-commerce</td>
+                    <td>API</td>
+                    <td>✗</td>
+                    <td>Basic</td>
+                    <td>✓ Shopify</td>
+                    <td>✓ Native</td>
+                </tr>
+                <tr>
+                    <td>Delivery Apps</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>Grab/Panda</td>
+                    <td>Manual</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Accounting Sync</td>
+                    <td>Xero, QB</td>
+                    <td>Limited</td>
+                    <td>✓</td>
+                    <td>Xero, QB</td>
+                    <td>Advanced</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h3>Reporting & Analytics</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>PayMongo</th>
+                    <th>Posible</th>
+                    <th>Bux</th>
+                    <th>Loyverse</th>
+                    <th>Lightspeed</th>
+                </tr>
+                <tr>
+                    <td>Sales Reports</td>
+                    <td>Real-time</td>
+                    <td>Real-time</td>
+                    <td>Real-time</td>
+                    <td>Real-time</td>
+                    <td>Advanced</td>
+                </tr>
+                <tr>
+                    <td>Inventory Reports</td>
+                    <td>✓</td>
+                    <td>Basic</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>Advanced</td>
+                </tr>
+                <tr>
+                    <td>Employee Reports</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>Advanced</td>
+                </tr>
+                <tr>
+                    <td>Customer Analytics</td>
+                    <td>Basic</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>Advanced</td>
+                </tr>
+                <tr>
+                    <td>Custom Reports</td>
+                    <td>Limited</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>Premium</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Export to Excel</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h3>Industry-Specific Features</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>PayMongo</th>
+                    <th>Posible</th>
+                    <th>Bux</th>
+                    <th>Loyverse</th>
+                    <th>Lightspeed</th>
+                </tr>
+                <tr>
+                    <td>Table Management</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✓ Advanced</td>
+                    <td>Add-on</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Kitchen Display</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>Third-party</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Recipe Management</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                    <td>✗</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Appointment Booking</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>✗</td>
+                    <td>Third-party</td>
+                    <td>✓ (Salon)</td>
+                </tr>
+                <tr>
+                    <td>Loyalty Program</td>
+                    <td>Basic</td>
+                    <td>✓ Points</td>
+                    <td>✓ Advanced</td>
+                    <td>✓</td>
+                    <td>✓ Advanced</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h3>Support & Training</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Aspect</th>
+                    <th>PayMongo</th>
+                    <th>Posible</th>
+                    <th>Bux</th>
+                    <th>Loyverse</th>
+                    <th>Lightspeed</th>
+                </tr>
+                <tr>
+                    <td>Filipino Support</td>
+                    <td>✓ Email/Chat</td>
+                    <td>✓ Phone</td>
+                    <td>✓ Email</td>
+                    <td>Email only</td>
+                    <td>Email only</td>
+                </tr>
+                <tr>
+                    <td>24/7 Support</td>
+                    <td>Email</td>
+                    <td>✗</td>
+                    <td>Premium</td>
+                    <td>✗</td>
+                    <td>Premium</td>
+                </tr>
+                <tr>
+                    <td>Free Training</td>
+                    <td>Online</td>
+                    <td>✓ On-site</td>
+                    <td>Online</td>
+                    <td>Videos</td>
+                    <td>Videos</td>
+                </tr>
+                <tr>
+                    <td>Setup Assistance</td>
+                    <td>✓</td>
+                    <td>✓ Free</td>
+                    <td>Paid</td>
+                    <td>Self-service</td>
+                    <td>Paid</td>
+                </tr>
+                <tr>
+                    <td>Documentation</td>
+                    <td>English</td>
+                    <td>Tagalog/Eng</td>
+                    <td>English</td>
+                    <td>English</td>
+                    <td>English</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="success-box">
+            <strong>Selection Guide:</strong> PayMongo for payment-focused businesses | Posible for budget-conscious small stores | Bux for restaurants | Loyverse for free start | Lightspeed for enterprise/multi-store
+        </div>
+    </div>
+    
+    <!-- Tab 4: Industry-Specific Guides -->
+    <div class="content-section">
+        <h2 class="section-title">Industry-Specific Setup Guides</h2>
+        
+        <div class="card">
+            <h3>🛒 Retail Store (Sari-sari, Convenience, Grocery)</h3>
+            
+            <p><strong>Essential Features:</strong></p>
+            <ul>
+                <li>Fast barcode scanning for quick checkout</li>
+                <li>Low stock alerts para di maubusan</li>
+                <li>Multiple pricing (wholesale, retail, promo)</li>
+                <li>Expiration date tracking</li>
+                <li>Supplier management</li>
+            </ul>
+            
+            <p><strong>Recommended POS:</strong> Posible, Loyverse, PayMongo</p>
+            <p><strong>Budget Range:</strong> ₱15,000 - ₱35,000</p>
+            
+            <p><strong>Setup Checklist:</strong></p>
+            <ul>
+                <li>Create product categories (beverages, snacks, hygiene, etc.)</li>
+                <li>Input all SKUs with barcodes</li>
+                <li>Set reorder points (e.g., alert when 5 pcs left)</li>
+                <li>Configure pricing tiers if offering wholesale</li>
+                <li>Setup regular customers for credit/utang tracking</li>
+                <li>Enable end-of-day inventory count</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Retail Tip:</strong> Enable quick-sale buttons for non-barcoded items (tingi items like candy, cigarettes). This speeds up checkout significantly.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>🍽️ Restaurant / Food Service</h3>
+            
+            <p><strong>Essential Features:</strong></p>
+            <ul>
+                <li>Table management and table mapping</li>
+                <li>Kitchen Display System (KDS)</li>
+                <li>Order modifiers (no onions, extra rice, etc.)</li>
+                <li>Split billing capabilities</li>
+                <li>Course timing (appetizer → main → dessert)</li>
+                <li>Delivery integration (GrabFood, Foodpanda)</li>
+            </ul>
+            
+            <p><strong>Recommended POS:</strong> Bux POS, Lightspeed Restaurant</p>
+            <p><strong>Budget Range:</strong> ₱35,000 - ₱80,000</p>
+            
+            <p><strong>Setup Checklist:</strong></p>
+            <ul>
+                <li>Create menu categories (appetizers, mains, drinks, desserts)</li>
+                <li>Setup modifiers for each dish (spice level, cooking preference)</li>
+                <li>Configure table layout matching your floor plan</li>
+                <li>Setup kitchen printer/KDS for each station</li>
+                <li>Configure service charge and taxes</li>
+                <li>Enable split bill by item or by seat</li>
+                <li>Integrate delivery platforms if applicable</li>
+                <li>Setup happy hour / time-based pricing</li>
+            </ul>
+            
+            <div class="success-box">
+                <strong>Restaurant Pro Tip:</strong> Use different colored receipts for dine-in (white), takeout (yellow), delivery (pink) to avoid confusion in the kitchen.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>💇 Salon / Spa / Wellness</h3>
+            
+            <p><strong>Essential Features:</strong></p>
+            <ul>
+                <li>Appointment booking and calendar</li>
+                <li>Staff/stylist assignment and commission tracking</li>
+                <li>Service packages and memberships</li>
+                <li>Product retail (shampoo, treatments)</li>
+                <li>Customer notes and preferences</li>
+                <li>SMS reminders for appointments</li>
+            </ul>
+            
+            <p><strong>Recommended POS:</strong> Lightspeed (Salon module), Fresha, Vagaro</p>
+            <p><strong>Budget Range:</strong> ₱25,000 - ₱60,000</p>
+            
+            <p><strong>Setup Checklist:</strong></p>
+            <ul>
+                <li>Create service menu (haircut, color, massage, facial)</li>
+                <li>Setup service duration for each treatment</li>
+                <li>Add all staff members with their specialties</li>
+                <li>Configure commission structure (% or fixed)</li>
+                <li>Setup recurring appointments for regular clients</li>
+                <li>Create packages (e.g., hair + nails combo)</li>
+                <li>Enable online booking if desired</li>
+                <li>Setup retail products for additional sales</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Salon Tip:</strong> Track customer preferences (preferred stylist, allergies, favorite services) to provide personalized service and increase loyalty.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>💊 Pharmacy / Drugstore</h3>
+            
+            <p><strong>Essential Features:</strong></p>
+            <ul>
+                <li>Prescription management and tracking</li>
+                <li>Batch and lot number tracking</li>
+                <li>Expiration date alerts (critical!)</li>
+                <li>Generic name cross-reference</li>
+                <li>FDA compliance reporting</li>
+                <li>Senior citizen / PWD discount automation</li>
+            </ul>
+            
+            <p><strong>Recommended POS:</strong> Specialized pharmacy software (MedPOS, PharmaSys) + payment integration</p>
+            <p><strong>Budget Range:</strong> ₱40,000 - ₱100,000</p>
+            
+            <p><strong>Setup Checklist:</strong></p>
+            <ul>
+                <li>Input all medicines with generic and brand names</li>
+                <li>Configure expiration date tracking (alert 3-6 months before)</li>
+                <li>Setup batch/lot number system</li>
+                <li>Configure prescription requirement flags</li>
+                <li>Enable automatic senior/PWD discount (20% by law)</li>
+                <li>Setup RSTL (Revenue Stock Transfer List) reporting</li>
+                <li>Configure controlled substance logging</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Pharmacy Critical:</strong> Ensure POS has robust expiration tracking. Dispensing expired medication is illegal and dangerous. Setup multiple alerts at 6mo, 3mo, and 1mo before expiry.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>👕 Fashion / Apparel / Boutique</h3>
+            
+            <p><strong>Essential Features:</strong></p>
+            <ul>
+                <li>Matrix inventory (size x color variations)</li>
+                <li>Seasonal collection management</li>
+                <li>Customer wishlist and layaway</li>
+                <li>Style recommendations based on purchase history</li>
+                <li>E-commerce integration (Instagram, Shopee, Lazada)</li>
+            </ul>
+            
+            <p><strong>Recommended POS:</strong> Lightspeed Retail, Vend, Square POS</p>
+            <p><strong>Budget Range:</strong> ₱30,000 - ₱70,000</p>
+            
+            <p><strong>Setup Checklist:</strong></p>
+            <ul>
+                <li>Create matrix for each style (S/M/L/XL x colors)</li>
+                <li>Setup seasonal tags (Summer 2026, Holiday, etc.)</li>
+                <li>Configure automatic markdowns for old inventory</li>
+                <li>Enable customer accounts for VIP clients</li>
+                <li>Setup layaway payment terms</li>
+                <li>Integrate with online selling platforms</li>
+                <li>Enable style image uploads for visual catalog</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>🏨 Hotel / Accommodation</h3>
+            
+            <p><strong>Essential Features:</strong></p
+        
+        <div class="card">
+            <h3><span class="step-number">1</span>Choose Your POS Type</h3>
+            <p>Piliin kung ano ang swak sa negosyo mo:</p>
+            <ul>
+                <li><strong>Cloud-based:</strong> Para sa remote access at multi-branch</li>
+                <li><strong>On-premise:</strong> Para sa stable internet-less areas</li>
+                <li><strong>Hybrid:</strong> Best of both worlds</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">2</span>Purchase Hardware</h3>
+            <p>Basic POS Hardware Kit (₱15,000 - ₱50,000):</p>
+            <ul>
+                <li>POS Terminal or Tablet (₱8,000 - ₱25,000)</li>
+                <li>Receipt Printer (₱3,500 - ₱8,000)</li>
+                <li>Cash Drawer (₱2,000 - ₱5,000)</li>
+                <li>Barcode Scanner (₱1,500 - ₱12,000)</li>
+            </ul>
+            <div class="warning-box">
+                <strong>Tip:</strong> Maraming suppliers sa Gilmore IT Center, Makati, o online via Lazada/Shopee na nag-aalok ng complete bundles.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">3</span>Register sa BIR</h3>
+            <p>Mga kailangan para sa BIR compliance:</p>
+            <ul>
+                <li>Register your business (DTI/SEC)</li>
+                <li>Get TIN (Tax Identification Number)</li>
+                <li>Register CRM (Computerized Registration Machine)</li>
+                <li>Apply for ATP (Authority to Print) receipts</li>
+                <li>File BIR Form 1906 for POS accreditation</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">4</span>Software Installation</h3>
+            <p>Process ng pag-setup ng POS software:</p>
+            <ul>
+                <li>Download at install ang POS software</li>
+                <li>Create admin account at password</li>
+                <li>Configure business information (name, address, TIN)</li>
+                <li>Setup payment methods (cash, card, e-wallet)</li>
+                <li>Connect hardware devices (printer, scanner)</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">5</span>Product Setup</h3>
+            <p>Input your inventory:</p>
+            <ul>
+                <li>Add product names at descriptions</li>
+                <li>Set prices at variants (size, color)</li>
+                <li>Assign barcodes or SKU codes</li>
+                <li>Set stock levels at reorder points</li>
+                <li>Categorize products</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">6</span>Employee Training</h3>
+            <p>Train your staff sa POS operations:</p>
+            <ul>
+                <li>Basic operations (sales, refunds, void)</li>
+                <li>Opening at closing procedures</li>
+                <li>Handling customer payments</li>
+                <li>Troubleshooting common issues</li>
+                <li>Security at cash handling protocols</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">7</span>Test Run</h3>
+            <p>Mag-test muna bago full operation:</p>
+            <ul>
+                <li>Process dummy transactions</li>
+                <li>Test all payment methods</li>
+                <li>Print test receipts</li>
+                <li>Verify inventory deductions</li>
+                <li>Check sales reports accuracy</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>Pro Tip:</strong> Mag-soft launch muna for 1-2 weeks para ma-identify ang issues before full rollout.
+        </div>
+    </div>
+    
+    <!-- Tab 8: BIR Requirements -->
+    <div class="content-section">
+        <h2 class="section-title">BIR at Legal Requirements</h2>
+        
+        <div class="card">
+            <h3>BIR Registration Requirements (2026)</h3>
+            <ul>
+                <li>Valid business registration (DTI/SEC/Mayor's Permit)</li>
+                <li>Tax Identification Number (TIN)</li>
+                <li>BIR Certificate of Registration (COR)</li>
+                <li>Books of Accounts registration</li>
+                <li>Authority to Print (ATP) receipts/invoices</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>POS-Specific BIR Forms</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Form</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>BIR Form 1906</td>
+                    <td>POS/CRM Accreditation Application</td>
+                </tr>
+                <tr>
+                    <td>BIR Form 2303</td>
+                    <td>Monthly VAT Declaration</td>
+                </tr>
+                <tr>
+                    <td>BIR Form 1604-C</td>
+                    <td>Annual Income Tax Return</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="warning-box">
+            <strong>Important:</strong> Ang POS system ay dapat may MIN (Machine Identification Number) mula sa BIR. Penalties ang walang proper registration.
+        </div>
+        
+        <div class="card">
+            <h3>Monthly Compliance Checklist</h3>
+            <ul>
+                <li>Submit monthly sales reports</li>
+                <li>Issue proper OR/SI to customers</li>
+                <li>Maintain digital copies ng transactions</li>
+                <li>File monthly tax returns on time</li>
+                <li>Keep POS software updated</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Tab 9: BIR Detailed Process -->
+    <div class="content-section">
+        <h2 class="section-title">BIR Registration: Complete Step-by-Step Process</h2>
+        
+        <div class="card">
+            <h3><span class="step-number">1</span>Register Your Business First</h3>
+            <p>Before POS registration, kailangan may existing business registration:</p>
+            
+            <p><strong>For Sole Proprietorship (DTI):</strong></p>
+            <ul>
+                <li>Go to DTI website or office</li>
+                <li>Submit: Valid ID, Business Name Application</li>
+                <li>Pay: ₱200 registration fee</li>
+                <li>Receive: DTI Certificate within 1-3 days</li>
+            </ul>
+            
+            <p><strong>For Corporation/Partnership (SEC):</strong></p>
+            <ul>
+                <li>Visit SEC or use online registration</li>
+                <li>Submit: Articles of Incorporation, By-laws, Treasurer's Affidavit</li>
+                <li>Pay: ₱2,000+ (depending on capital)</li>
+                <li>Processing: 5-10 working days</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">2</span>Get Your TIN (Tax Identification Number)</h3>
+            
+            <p><strong>Documents Needed:</strong></p>
+            <ul>
+                <li>BIR Form 1901 (for self-employed/business)</li>
+                <li>DTI Certificate or SEC Registration</li>
+                <li>Valid government-issued ID with photo</li>
+                <li>Barangay Clearance or Barangay Certificate</li>
+                <li>Proof of address (utility bill, contract)</li>
+            </ul>
+            
+            <p><strong>Process:</strong></p>
+            <ol style="margin-left: 18px; margin-top: 6px;">
+                <li>Visit RDO (Revenue District Office) where business is located</li>
+                <li>Get queue number at information desk</li>
+                <li>Submit BIR Form 1901 with documents</li>
+                <li>Pay annual registration fee (₱500 for gross sales below ₱3M)</li>
+                <li>Receive TIN and Certificate of Registration (COR)</li>
+                <li>Processing time: Same day to 3 days</li>
+            </ol>
+            
+            <div class="warning-box">
+                <strong>Important:</strong> Bring 3 photocopies of each document. BIR keeps originals for some forms.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">3</span>Register Your Books of Accounts</h3>
+            
+            <p><strong>Fill out BIR Form 1906:</strong></p>
+            <ul>
+                <li>Part I: Business Information (name, TIN, address)</li>
+                <li>Part II: Type of Books (manual or computerized)</li>
+                <li>Part III: List each book (Sales, Purchases, General Journal, etc.)</li>
+                <li>Part IV: Machine details if using POS/CRM</li>
+            </ul>
+            
+            <p><strong>Submit to RDO with:</strong></p>
+            <ul>
+                <li>Accomplished BIR Form 1906 (3 copies)</li>
+                <li>Sample OR/SI/DR format (3 copies each)</li>
+                <li>Affidavit if books are manual</li>
+                <li>Valid ID</li>
+            </ul>
+            
+            <p><strong>Fee:</strong> FREE</p>
+            <p><strong>Processing:</strong> 1-3 days, return for stamped copies</p>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">4</span>Apply for Authority to Print (ATP)</h3>
+            
+            <p><strong>BIR Form 1906 (different from books registration):</strong></p>
+            <ul>
+                <li>Fill out application for printing of receipts/invoices</li>
+                <li>Choose accredited printer from BIR list</li>
+                <li>Indicate quantity needed (minimum usually 50 booklets)</li>
+            </ul>
+            
+            <p><strong>Documents Required:</strong></p>
+            <ul>
+                <li>BIR Form 1906 for ATP (3 copies)</li>
+                <li>Sample receipt/invoice format (printer can provide)</li>
+                <li>Plate number or series to be used</li>
+                <li>Certificate of Registration (COR)</li>
+            </ul>
+            
+            <p><strong>Process:</strong></p>
+            <ol style="margin-left: 18px; margin-top: 6px;">
+                <li>Submit form to RDO</li>
+                <li>Wait for approval (3-7 days)</li>
+                <li>BIR stamps and returns approved ATP</li>
+                <li>Bring ATP to accredited printer</li>
+                <li>Printer produces receipts/invoices</li>
+                <li>Pick up printed materials with printer's invoice</li>
+                <li>Submit printer's invoice copy to BIR (for their records)</li>
+            </ol>
+            
+            <p><strong>Cost:</strong> Printing cost only (₱500-₱2,000 for 50-100 booklets)</p>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">5</span>POS/CRM Accreditation (BIR Form 1906)</h3>
+            
+            <p><strong>For Computerized Accounting System/POS:</strong></p>
+            
+            <p><strong>Documents Needed:</strong></p>
+            <ul>
+                <li>BIR Form 1906 - Application for Permit to Use CAS/POS</li>
+                <li>Software/POS system description (vendor provides)</li>
+                <li>Sample electronic receipts (print 3 samples)</li>
+                <li>User's manual or system documentation</li>
+                <li>Affidavit of Undertaking (sworn before notary)</li>
+                <li>Certificate of Registration (COR)</li>
+                <li>Mayor's Permit</li>
+            </ul>
+            
+            <p><strong>Detailed Steps:</strong></p>
+            <ol style="margin-left: 18px; margin-top: 6px;">
+                <li><strong>Prepare Documents:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Get POS system certificate from vendor</li>
+                        <li>Print sample receipts from your POS</li>
+                        <li>Have affidavit notarized (₱100-₱200)</li>
+                    </ul>
+                </li>
+                <li><strong>Fill BIR Form 1906:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Part I: Business details, TIN</li>
+                        <li>Part II: Check "Computerized"</li>
+                        <li>Part III: POS brand, model, serial number</li>
+                        <li>Part IV: Receipt format details</li>
+                        <li>Sign and date</li>
+                    </ul>
+                </li>
+                <li><strong>Submit to RDO:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Bring all documents (3 photocopies each)</li>
+                        <li>Submit during office hours (8am-5pm)</li>
+                        <li>Get acknowledgment receipt</li>
+                    </ul>
+                </li>
+                <li><strong>Wait for Inspection:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>BIR may visit your location (schedule varies)</li>
+                        <li>They verify POS is properly set up</li>
+                        <li>Check if receipts comply with format</li>
+                    </ul>
+                </li>
+                <li><strong>Receive Permit:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>After approval, get stamped Form 1906</li>
+                        <li>Receive Machine Identification Number (MIN)</li>
+                        <li>MIN must appear on all POS receipts</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <p><strong>Processing Time:</strong> 7-21 days depending on RDO workload</p>
+            <p><strong>Validity:</strong> Until revoked or business closure</p>
+        </div>
+        
+        <div class="card">
+            <h3><span class="step-number">6</span>Secure Mayor's Permit</h3>
+            
+            <p><strong>Visit City/Municipal Hall:</strong></p>
+            <ul>
+                <li>Business Permits and Licensing Office (BPLO)</li>
+                <li>Submit: DTI/SEC Cert, BIR COR, Barangay Clearance, Lease Contract</li>
+                <li>Pay: Varies by location (₱500-₱5,000+)</li>
+                <li>Get: Mayor's Permit, Community Tax Certificate (Cedula)</li>
+                <li>Processing: 3-7 days</li>
+            </ul>
+            
+            <div class="success-box">
+                <strong>Pro Tip:</strong> Some cities offer express lane for micro enterprises. Ask about BMBE (Barangay Micro Business Enterprise) for discounts!
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>BIR Form 1906 - Key Sections Explained</h3>
+            
+            <p><strong>Header Section:</strong></p>
+            <ul>
+                <li>Check appropriate box: New Registration, Update, Cancellation</li>
+                <li>Enter TIN (12 digits, no dashes)</li>
+                <li>Write registered business name EXACTLY as in DTI/SEC</li>
+                <li>Complete address including ZIP code</li>
+            </ul>
+            
+            <p><strong>Machine Information (for POS):</strong></p>
+            <ul>
+                <li>Brand/Type: e.g., "Loyverse POS", "Bux POS System"</li>
+                <li>Model/Version: Current software version</li>
+                <li>Serial Number: From device or software license</li>
+                <li>Date Acquired: Purchase or installation date</li>
+                <li>Place of Installation: Full business address</li>
+            </ul>
+            
+            <p><strong>Receipt Format Details:</strong></p>
+            <ul>
+                <li>Must include: TIN, Business name, Address, MIN</li>
+                <li>Sequential numbering system</li>
+                <li>Date and time of transaction</li>
+                <li>Item description and amount</li>
+                <li>Total amount, VAT if applicable</li>
+                <li>"THIS DOCUMENT IS NOT VALID FOR CLAIM OF INPUT TAX" (if non-VAT)</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Common BIR Registration Mistakes to Avoid</h3>
+            <ul>
+                <li>❌ Wrong RDO - must register where business operates, not residence</li>
+                <li>❌ Incomplete documents - bring extras, photocopies</li>
+                <li>❌ Incorrect TIN format on forms - always 12 digits</li>
+                <li>❌ Not securing ATP before printing receipts - illegal without it</li>
+                <li>❌ Wrong business activity code - check RDO's classification</li>
+                <li>❌ Forgetting to update when changing POS - requires new Form 1906</li>
+                <li>❌ No MIN on receipts - must be visible on all printed OR/SI</li>
+                <li>❌ Missing "Valid Until" on manual receipts</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>After Registration: Ongoing Compliance</h3>
+            
+            <p><strong>Monthly Requirements:</strong></p>
+            <ul>
+                <li>File percentage tax return or VAT return (Form 2551Q or 2550M/Q)</li>
+                <li>Withholding tax returns if applicable</li>
+                <li>Due: 20th day of following month</li>
+                <li>Can file via eBIRForms or manually</li>
+            </ul>
+            
+            <p><strong>Quarterly:</strong></p>
+            <ul>
+                <li>Income tax return (if using calendar quarter)</li>
+                <li>Summary Alphalist of Payees (if with employees)</li>
+            </ul>
+            
+            <p><strong>Annually:</strong></p>
+            <ul>
+                <li>Annual Income Tax Return (Form 1701/1702)</li>
+                <li>Due: April 15</li>
+                <li>Renew Mayor's Permit (usually January)</li>
+                <li>Update BIR registration if changes occurred</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Penalties for Non-Compliance</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Violation</th>
+                    <th>Penalty</th>
+                </tr>
+                <tr>
+                    <td>Failure to register POS/CRM</td>
+                    <td>₱1,000 1st offense, ₱5,000-₱10,000 subsequent</td>
+                </tr>
+                <tr>
+                    <td>Using unregistered receipts</td>
+                    <td>₱1,000 per batch + closure</td>
+                </tr>
+                <tr>
+                    <td>Late filing of returns</td>
+                    <td>25% surcharge + 12% interest per annum</td>
+                </tr>
+                <tr>
+                    <td>No MIN on POS receipts</td>
+                    <td>₱1,000-₱50,000</td>
+                </tr>
+                <tr>
+                    <td>Failure to issue OR/SI</td>
+                    <td>₱1,000 minimum + business closure</td>
+                </tr>
+            </table>
+            
+            <div class="warning-box">
+                <strong>Critical:</strong> BIR violations can result in business closure. Always maintain compliance!
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Useful BIR Contact Information</h3>
+            <ul>
+                <li><strong>BIR Hotline:</strong> 8538-3200 (Metro Manila)</li>
+                <li><strong>Email:</strong> contact_us@bir.gov.ph</li>
+                <li><strong>Website:</strong> www.bir.gov.ph</li>
+                <li><strong>eBIRForms Portal:</strong> For online filing</li>
+                <li><strong>Taxpayer Assistance:</strong> Available 8AM-5PM weekdays</li>
+                <li><strong>Find Your RDO:</strong> Use RDO locator on BIR website</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Tab 10: Data Analytics Dashboard -->
+    <div class="content-section">
+        <h2 class="section-title">Data Analytics & Business Intelligence</h2>
+        
+        <div class="card">
+            <h3>Understanding Your POS Dashboard</h3>
+            <p>Modern POS systems provide rich data. Here's how to make sense of it:</p>
+            
+            <p><strong>Daily Dashboard - What to Check Every Morning:</strong></p>
+            <ul>
+                <li><strong>Yesterday's Total Sales:</strong> Compare vs previous day, same day last week</li>
+                <li><strong>Transaction Count:</strong> Number of customers served</li>
+                <li><strong>Average Transaction Value (ATV):</strong> Total sales ÷ transactions</li>
+                <li><strong>Hourly Sales Graph:</strong> Identify peak hours for staffing</li>
+                <li><strong>Top 5 Selling Items:</strong> Ensure adequate stock</li>
+                <li><strong>Low Stock Alerts:</strong> Items below reorder point</li>
+                <li><strong>Payment Method Breakdown:</strong> Cash vs card vs e-wallet ratio</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Key Performance Indicators (KPIs) to Track</h3>
+            
+            <p><strong>1. Sales Metrics:</strong></p>
+            <ul>
+                <li><strong>Gross Sales:</strong> Total revenue before deductions</li>
+                <li><strong>Net Sales:</strong> After discounts, returns, refunds</li>
+                <li><strong>Sales Growth Rate:</strong> (This Month - Last Month) ÷ Last Month × 100%</li>
+                <li><strong>Same-Store Sales Growth:</strong> Compare year-over-year for same location</li>
+            </ul>
+            
+            <p><strong>Formula Example:</strong></p>
+            <div class="success-box">
+                January 2026 Sales: ₱500,000<br>
+                January 2025 Sales: ₱420,000<br>
+                Growth = (500,000 - 420,000) ÷ 420,000 × 100% = <strong>19% growth!</strong>
+            </div>
+            
+            <p><strong>2. Customer Metrics:</strong></p>
+            <ul>
+                <li><strong>Customer Count:</strong> Unique customers (if tracking enabled)</li>
+                <li><strong>Average Transaction Value (ATV):</strong> ₱ sales ÷ # transactions</li>
+                <li><strong>Items Per Transaction (UPT):</strong> # items sold ÷ # transactions</li>
+                <li><strong>Customer Retention Rate:</strong> % of returning customers</li>
+                <li><strong>New vs Repeat Customers:</strong> Ratio for loyalty assessment</li>
+            </ul>
+            
+            <p><strong>3. Inventory Metrics:</strong></p>
+            <ul>
+                <li><strong>Inventory Turnover:</strong> Cost of Goods Sold ÷ Average Inventory</li>
+                <li><strong>Days Inventory Outstanding:</strong> 365 ÷ Inventory Turnover</li>
+                <li><strong>Stock-out Rate:</strong> % of time items unavailable</li>
+                <li><strong>Shrinkage Rate:</strong> (Expected - Actual) ÷ Expected × 100%</li>
+                <li><strong>Dead Stock Value:</strong> Items not sold in 90+ days</li>
+            </ul>
+            
+            <p><strong>4. Employee Metrics:</strong></p>
+            <ul>
+                <li><strong>Sales Per Employee:</strong> Total sales ÷ # of staff</li>
+                <li><strong>Transactions Per Hour:</strong> Efficiency measure</li>
+                <li><strong>Average Transaction Time:</strong> Speed of service</li>
+                <li><strong>Void/Refund Rate:</strong> By employee (flag training needs)</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>How to Read Sales Reports</h3>
+            
+            <p><strong>Daily Sales Report - Key Elements:</strong></p>
+            <ul>
+                <li><strong>Opening Balance:</strong> Cash drawer start amount</li>
+                <li><strong>Sales Breakdown:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Cash sales: ₱XX,XXX</li>
+                        <li>Card sales: ₱XX,XXX</li>
+                        <li>E-wallet: ₱XX,XXX</li>
+                        <li>Total: ₱XX,XXX</li>
+                    </ul>
+                </li>
+                <li><strong>Refunds/Voids:</strong> (₱XX,XXX) - in red/parentheses</li>
+                <li><strong>Discounts Given:</strong> Senior/PWD, promos</li>
+                <li><strong>Net Sales:</strong> Actual revenue after deductions</li>
+                <li><strong>Closing Balance:</strong> Expected cash in drawer</li>
+                <li><strong>Variance:</strong> Expected vs actual (investigate if >₱100)</li>
+            </ul>
+            
+            <p><strong>What Good Numbers Look Like:</strong></p>
+            <div class="success-box">
+                ✓ Variance under ₱100 (excellent cash handling)<br>
+                ✓ Refund rate under 2% (quality products/service)<br>
+                ✓ E-wallet adoption 30%+ (modern customer base)<br>
+                ✓ ATV increasing month-over-month (upselling working)<br>
+                ✓ Transaction count steady or growing (customer traffic good)
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Product Performance Analysis</h3>
+            
+            <p><strong>ABC Analysis - Categorize Your Inventory:</strong></p>
+            <ul>
+                <li><strong>A Items (20% of items = 80% of sales):</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Your bestsellers, never run out</li>
+                        <li>Monitor daily, generous stock levels</li>
+                        <li>Prime shelf placement</li>
+                    </ul>
+                </li>
+                <li><strong>B Items (30% of items = 15% of sales):</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Steady sellers, moderate importance</li>
+                        <li>Monitor weekly</li>
+                        <li>Standard stock levels</li>
+                    </ul>
+                </li>
+                <li><strong>C Items (50% of items = 5% of sales):</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Slow movers, tie up capital</li>
+                        <li>Consider discontinuing or promoting</li>
+                        <li>Minimal stock, order as needed</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <p><strong>POS Report to Use:</strong> "Sales by Product" sorted by revenue, descending</p>
+        </div>
+        
+        <div class="card">
+            <h3>Time-Based Analytics</h3>
+            
+            <p><strong>Hourly Sales Pattern:</strong></p>
+            <ul>
+                <li>Identify peak hours (e.g., 12pm-2pm lunch rush, 5pm-7pm dinner)</li>
+                <li>Schedule more staff during peaks</li>
+                <li>Run flash sales during slow hours to boost traffic</li>
+                <li>Adjust inventory replenishment timing</li>
+            </ul>
+            
+            <p><strong>Day of Week Analysis:</strong></p>
+            <ul>
+                <li>Which days are strongest? (Usually Fri-Sun for retail)</li>
+                <li>Which days are weakest? (Often Tue-Wed)</li>
+                <li>Create promotions for weak days ("Tipid Tuesday")</li>
+                <li>Plan inventory deliveries on slow days</li>
+            </ul>
+            
+            <p><strong>Monthly Trends:</strong></p>
+            <ul>
+                <li>Seasonal patterns (Christmas surge, summer slump)</li>
+                <li>Payroll cycles (15th, 30th often see sales bumps)</li>
+                <li>Plan inventory and cash flow accordingly</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Making Data-Driven Decisions</h3>
+            
+            <p><strong>Scenario 1: Low Average Transaction Value</strong></p>
+            <ul>
+                <li><strong>Problem:</strong> ATV is ₱150, want to increase to ₱200</li>
+                <li><strong>Solution:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Create bundles/combos</li>
+                        <li>Train staff on upselling ("Would you like fries with that?")</li>
+                        <li>Offer "Buy 2, Get 1 Free" promos</li>
+                        <li>Place impulse items near checkout</li>
+                    </ul>
+                </li>
+                <li><strong>Track:</strong> Monitor ATV weekly to see if tactics work</li>
+            </ul>
+            
+            <p><strong>Scenario 2: High Inventory Turnover on Item X</strong></p>
+            <ul>
+                <li><strong>Data Shows:</strong> Item sells out every 3 days, stock-out rate 15%</li>
+                <li><strong>Decision:</strong> 
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Increase reorder quantity by 50%</li>
+                        <li>Negotiate better supplier terms for bulk</li>
+                        <li>Possibly raise price (high demand justifies it)</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <p><strong>Scenario 3: Employee X Has High Void Rate</strong></p>
+            <ul>
+                <li><strong>Data Shows:</strong> Employee voids 10% of transactions (normal is 2%)</li>
+                <li><strong>Investigation:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li>Check void reasons in POS logs</li>
+                        <li>If errors: Needs retraining</li>
+                        <li>If suspicious: Possible theft, investigate further</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Advanced Analytics Features (Modern POS)</h3>
+            
+            <p><strong>Predictive Analytics:</strong></p>
+            <ul>
+                <li>AI predicts next month's sales based on historical data</li>
+                <li>Suggests optimal inventory levels</li>
+                <li>Forecasts when to hire seasonal staff</li>
+                <li>Available in: Lightspeed, some PayMongo features</li>
+            </ul>
+            
+            <p><strong>Customer Lifetime Value (CLV):</strong></p>
+            <ul>
+                <li>Predicts total value of customer over relationship</li>
+                <li>Identify VIPs worth extra attention</li>
+                <li>Calculate: Average Purchase × Purchase Frequency × Customer Lifespan</li>
+            </ul>
+            
+            <p><strong>Heat Mapping (Physical Stores):</strong></p>
+            <ul>
+                <li>Track which areas of store get most traffic</li>
+                <li>Optimize product placement</li>
+                <li>Requires camera integration</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Weekly Business Review Checklist</h3>
+            
+            <p><strong>Every Monday Morning, Review:</strong></p>
+            <ul>
+                <li>□ Last week's total sales vs target (on track?)</li>
+                <li>□ Top 10 selling items (any surprises?)</li>
+                <li>□ Bottom 10 items (dead stock to clear?)</li>
+                <li>□ Inventory valuation (money tied up in stock)</li>
+                <li>□ Cash flow status (enough for upcoming week?)</li>
+                <li>□ Low stock alerts (order today for delivery by Friday)</li>
+                <li>□ Employee performance (who's top seller? who needs help?)</li>
+                <li>□ Customer complaints/returns (any patterns?)</li>
+                <li>□ POS system performance (any downtime?)</li>
+                <li>□ Upcoming week plan (promos, staffing, inventory)</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Export & Share Reports</h3>
+            
+            <p><strong>Most POS Systems Allow:</strong></p>
+            <ul>
+                <li>Export to Excel/CSV for deeper analysis</li>
+                <li>Email reports automatically (daily/weekly/monthly)</li>
+                <li>Print for physical filing (BIR requirement)</li>
+                <li>Share via cloud link to accountant/partners</li>
+                <li>Integration with Google Sheets for real-time dashboards</li>
+            </ul>
+            
+            <p><strong>Recommended Practice:</strong></p>
+            <ul>
+                <li>Email yourself daily sales report every night</li>
+                <li>Create Excel file with month-to-date tracking</li>
+                <li>Share weekly summary with key staff</li>
+                <li>Quarterly deep dive with accountant for tax planning</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>Analytics Golden Rule:</strong> Data without action is worthless. Set aside 30 minutes every week to review reports and make AT LEAST one business decision based on what you see.
+        </div>
+    </div>
+    
+    <!-- Tab 11: Pricing Guide -->
+    <div class="content-section">
+        <h2 class="section-title">Pricing Guide 2026</h2>
+        
+        <div class="card">
+            <h3>Budget Breakdown by Business Size</h3>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Business Type</th>
+                    <th>Hardware</th>
+                    <th>Software</th>
+                    <th>Monthly</th>
+                </tr>
+                <tr>
+                    <td>Sari-sari Store</td>
+                    <td>₱8,000 - ₱15,000</td>
+                    <td>Free - ₱999</td>
+                    <td>₱0 - ₱500</td>
+                </tr>
+                <tr>
+                    <td>Small Retail</td>
+                    <td>₱15,000 - ₱30,000</td>
+                    <td>₱999 - ₱2,999</td>
+                    <td>₱999 - ₱1,999</td>
+                </tr>
+                <tr>
+                    <td>Restaurant/Café</td>
+                    <td>₱25,000 - ₱50,000</td>
+                    <td>₱1,999 - ₱3,999</td>
+                    <td>₱1,999 - ₱3,999</td>
+                </tr>
+                <tr>
+                    <td>Multi-branch</td>
+                    <td>₱50,000 - ₱150,000</td>
+                    <td>₱3,999 - ₱8,999</td>
+                    <td>₱3,999 - ₱8,999</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h3>Hidden Costs to Consider</h3>
+            <ul>
+                <li><strong>Internet:</strong> ₱1,500 - ₱3,000/month for stable connection</li>
+                <li><strong>Maintenance:</strong> ₱500 - ₱2,000/month for updates</li>
+                <li><strong>Receipt Paper:</strong> ₱500 - ₱1,500/month</li>
+                <li><strong>Training:</strong> ₱3,000 - ₱10,000 one-time</li>
+                <li><strong>BIR Fees:</strong> ₱3,000 - ₱8,000 annual registration</li>
+                <li><strong>Payment Gateway:</strong> 2.5% - 3.5% per transaction</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>ROI Tip:</strong> Most businesses na gumagamit ng POS nakaka-breakeven within 6-12 months dahil sa improved inventory control at reduced shrinkage.
+        </div>
+    </div>
+    
+    <!-- Tab 12: Best Practices & Tips -->
+    <div class="content-section">
+        <h2 class="section-title">Best Practices at Tips</h2>
+        
+        <div class="card">
+            <h3>Daily POS Operations</h3>
+            <ul>
+                <li>Start shift with proper cash count (opening fund)</li>
+                <li>Regular backup ng data (araw-araw recommended)</li>
+                <li>Monitor inventory levels throughout the day</li>
+                <li>Reconcile cash drawer every shift change</li>
+                <li>Print end-of-day reports for BIR compliance</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Security Best Practices</h3>
+            <ul>
+                <li>Use strong passwords for each employee account</li>
+                <li>Limit access based on role (cashier vs manager)</li>
+                <li>Enable CCTV coverage sa POS area</li>
+                <li>Regular audit ng transaction logs</li>
+                <li>Keep backup sa cloud at external drive</li>
+                <li>Install antivirus software</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Inventory Management Tips</h3>
+            <ul>
+                <li>Set reorder points para hindi maubusan</li>
+                <li>Use barcode system for faster checkout</li>
+                <li>Regular physical count vs system count</li>
+                <li>Track slow-moving items for promotions</li>
+                <li>Monitor expiration dates (food/pharma)</li>
+                <li>Categorize by profitability</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Customer Experience</h3>
+            <ul>
+                <li>Train staff for fast, accurate checkout</li>
+                <li>Offer multiple payment options</li>
+                <li>Implement loyalty/rewards program</li>
+                <li>Provide clear, detailed receipts</li>
+                <li>Enable easy return/exchange process</li>
+                <li>Collect customer data for marketing (with consent)</li>
+            </ul>
+        </div>
+        
+        <div class="warning-box">
+            <strong>Common Mistakes to Avoid:</strong>
+            <ul style="margin-top: 8px; margin-left: 18px;">
+                <li>Not backing up data regularly</li>
+                <li>Skipping employee training</li>
+                <li>Ignoring BIR compliance requirements</li>
+                <li>Choosing POS na hindi expandable</li>
+                <li>Not reading support/warranty terms</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Advanced POS Tips for 2026</h3>
+            <ul>
+                <li><strong>Use Analytics Daily:</strong> Check best-selling items every morning to optimize stock</li>
+                <li><strong>Peak Hour Staffing:</strong> Use POS reports to identify busy hours and schedule accordingly</li>
+                <li><strong>Customer Segmentation:</strong> Track VIP customers, offer personalized promos</li>
+                <li><strong>Automated Reordering:</strong> Setup auto-purchase orders when stock hits minimum</li>
+                <li><strong>Multi-channel Sync:</strong> Integrate physical store with online shop inventory</li>
+                <li><strong>Dynamic Pricing:</strong> Use AI features to adjust prices based on demand</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Cost-Saving Tips</h3>
+            <ul>
+                <li><strong>Bulk Buy Receipt Paper:</strong> Save 30-40% buying rolls in bulk (100+ rolls)</li>
+                <li><strong>Negotiate Payment Fees:</strong> High-volume merchants can get lower MDR rates</li>
+                <li><strong>Use Free Tiers:</strong> Start with free POS (Loyverse) until you need premium features</li>
+                <li><strong>Buy Refurbished:</strong> Used terminals from reputable sellers save 40-60%</li>
+                <li><strong>Internet Backup:</strong> Prepaid LTE dongle cheaper than second fiber line</li>
+                <li><strong>Cross-train Staff:</strong> Every employee should know basic troubleshooting</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Staff Training Program</h3>
+            <p><strong>Week 1 - Basic Operations:</strong></p>
+            <ul>
+                <li>Login/logout procedures</li>
+                <li>Processing sales transactions</li>
+                <li>Accepting different payment methods</li>
+                <li>Printing receipts</li>
+                <li>Handling returns/exchanges</li>
+            </ul>
+            
+            <p><strong>Week 2 - Intermediate Skills:</strong></p>
+            <ul>
+                <li>Applying discounts and promotions</li>
+                <li>Managing cash drawer</li>
+                <li>Void transactions (with manager approval)</li>
+                <li>Customer lookup and history</li>
+                <li>Basic troubleshooting</li>
+            </ul>
+            
+            <p><strong>Week 3 - Advanced (for supervisors):</strong></p>
+            <ul>
+                <li>End-of-day reconciliation</li>
+                <li>Running sales reports</li>
+                <li>Inventory adjustments</li>
+                <li>User management</li>
+                <li>Handling POS issues escalation</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Maintenance Schedule</h3>
+            <p><strong>Daily Tasks:</strong></p>
+            <ul>
+                <li>Clean touchscreen with microfiber cloth</li>
+                <li>Check printer paper levels</li>
+                <li>Empty trash bins near POS</li>
+                <li>Backup transaction data</li>
+            </ul>
+            
+            <p><strong>Weekly Tasks:</strong></p>
+            <ul>
+                <li>Clean barcode scanner lens</li>
+                <li>Check all cable connections</li>
+                <li>Review error logs</li>
+                <li>Update inventory counts</li>
+                <li>Review employee access logs</li>
+            </ul>
+            
+            <p><strong>Monthly Tasks:</strong></p>
+            <ul>
+                <li>Software updates installation</li>
+                <li>Deep clean all hardware</li>
+                <li>Test backup/restore procedures</li>
+                <li>Review and archive old transactions</li>
+                <li>Audit employee permissions</li>
+                <li>Check warranty expiration dates</li>
+            </ul>
+            
+            <p><strong>Quarterly Tasks:</strong></p>
+            <ul>
+                <li>Full system performance review</li>
+                <li>Hardware inspection by technician</li>
+                <li>Update emergency procedures</li>
+                <li>Review POS software alternatives</li>
+                <li>BIR compliance audit</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Performance Optimization</h3>
+            <ul>
+                <li><strong>Speed Up Checkout:</strong> Create quick buttons for top 20 items</li>
+                <li><strong>Reduce Errors:</strong> Enable barcode scanning for all possible items</li>
+                <li><strong>Minimize Training Time:</strong> Use color-coded buttons and clear labels</li>
+                <li><strong>Improve Accuracy:</strong> Enable weight scale integration for bulk items</li>
+                <li><strong>Customer Flow:</strong> Setup express lane for 5 items or less</li>
+                <li><strong>Reduce Shrinkage:</strong> Enable camera integration with POS transactions</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Future-Proofing Your POS</h3>
+            <ul>
+                <li><strong>Choose Cloud-Based:</strong> Updates automatic, accessible anywhere</li>
+                <li><strong>API Access:</strong> Ensure POS has open API for future integrations</li>
+                <li><strong>Scalable Plans:</strong> Can upgrade as business grows</li>
+                <li><strong>Multi-Currency:</strong> Important if planning to accept foreign customers</li>
+                <li><strong>AI-Ready:</strong> Modern POS with analytics and prediction features</li>
+                <li><strong>Mobile POS:</strong> Enable tablet/phone as backup terminal</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>2026 Success Formula:</strong> Right POS + Proper Training + Daily Maintenance + Data-Driven Decisions = Profitable, Efficient Business Operations
+        </div>
+        
+        <div class="card">
+            <h3>Red Flags - When to Replace Your POS</h3>
+            <ul>
+                <li>Frequent crashes (more than once per week)</li>
+                <li>Vendor no longer provides support</li>
+                <li>Cannot integrate new payment methods</li>
+                <li>BIR non-compliant and cannot be updated</li>
+                <li>Hardware constantly breaking down</li>
+                <li>Slow performance affecting customer experience</li>
+                <li>No cloud backup option</li>
+                <li>Security vulnerabilities discovered</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Emergency Kit Checklist</h3>
+            <p>Keep these ready near your POS:</p>
+            <ul>
+                <li>✓ Backup tablet/phone with POS app installed</li>
+                <li>✓ Manual receipt book (with carbon copies)</li>
+                <li>✓ Calculator</li>
+                <li>✓ Printed price list</li>
+                <li>✓ Extra receipt paper rolls (minimum 5)</li>
+                <li>✓ Spare USB cables</li>
+                <li>✓ POS support hotline numbers</li>
+                <li>✓ Backup power bank or UPS</li>
+                <li>✓ Cleaning supplies (alcohol, microfiber cloth)</li>
+                <li>✓ Screwdriver set for minor hardware fixes</li>
+            </ul>
+        </div>
+    </div>
+        
+        <div class="card">
+            <h3>BIR Registration Requirements (2026)</h3>
+            <ul>
+                <li>Valid business registration (DTI/SEC/Mayor's Permit)</li>
+                <li>Tax Identification Number (TIN)</li>
+                <li>BIR Certificate of Registration (COR)</li>
+                <li>Books of Accounts registration</li>
+                <li>Authority to Print (ATP) receipts/invoices</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>POS-Specific BIR Forms</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Form</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>BIR Form 1906</td>
+                    <td>POS/CRM Accreditation Application</td>
+                </tr>
+                <tr>
+                    <td>BIR Form 2303</td>
+                    <td>Monthly VAT Declaration</td>
+                </tr>
+                <tr>
+                    <td>BIR Form 1604-C</td>
+                    <td>Annual Income Tax Return</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="warning-box">
+            <strong>Important:</strong> Ang POS system ay dapat may MIN (Machine Identification Number) mula sa BIR. Penalties ang walang proper registration.
+        </div>
+        
+        <div class="card">
+            <h3>Monthly Compliance Checklist</h3>
+            <ul>
+                <li>Submit monthly sales reports</li>
+                <li>Issue proper OR/SI to customers</li>
+                <li>Maintain digital copies ng transactions</li>
+                <li>File monthly tax returns on time</li>
+                <li>Keep POS software updated</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="content-section">
+        <h2 class="section-title">Pricing Guide 2026</h2>
+        
+        <div class="card">
+            <h3>Budget Breakdown by Business Size</h3>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Business Type</th>
+                    <th>Hardware</th>
+                    <th>Software</th>
+                    <th>Monthly</th>
+                </tr>
+                <tr>
+                    <td>Sari-sari Store</td>
+                    <td>₱8,000 - ₱15,000</td>
+                    <td>Free - ₱999</td>
+                    <td>₱0 - ₱500</td>
+                </tr>
+                <tr>
+                    <td>Small Retail</td>
+                    <td>₱15,000 - ₱30,000</td>
+                    <td>₱999 - ₱2,999</td>
+                    <td>₱999 - ₱1,999</td>
+                </tr>
+                <tr>
+                    <td>Restaurant/Café</td>
+                    <td>₱25,000 - ₱50,000</td>
+                    <td>₱1,999 - ₱3,999</td>
+                    <td>₱1,999 - ₱3,999</td>
+                </tr>
+                <tr>
+                    <td>Multi-branch</td>
+                    <td>₱50,000 - ₱150,000</td>
+                    <td>₱3,999 - ₱8,999</td>
+                    <td>₱3,999 - ₱8,999</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h3>Hidden Costs to Consider</h3>
+            <ul>
+                <li><strong>Internet:</strong> ₱1,500 - ₱3,000/month for stable connection</li>
+                <li><strong>Maintenance:</strong> ₱500 - ₱2,000/month for updates</li>
+                <li><strong>Receipt Paper:</strong> ₱500 - ₱1,500/month</li>
+                <li><strong>Training:</strong> ₱3,000 - ₱10,000 one-time</li>
+                <li><strong>BIR Fees:</strong> ₱3,000 - ₱8,000 annual registration</li>
+                <li><strong>Payment Gateway:</strong> 2.5% - 3.5% per transaction</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>ROI Tip:</strong> Most businesses na gumagamit ng POS nakaka-breakeven within 6-12 months dahil sa improved inventory control at reduced shrinkage.
+        </div>
+    </div>
+    
+    <div class="content-section">
+        <h2 class="section-title">Best Practices at Tips</h2>
+        
+        <div class="card">
+            <h3>Daily POS Operations</h3>
+            <ul>
+                <li>Start shift with proper cash count (opening fund)</li>
+                <li>Regular backup ng data (araw-araw recommended)</li>
+                <li>Monitor inventory levels throughout the day</li>
+                <li>Reconcile cash drawer every shift change</li>
+                <li>Print end-of-day reports for BIR compliance</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Security Best Practices</h3>
+            <ul>
+                <li>Use strong passwords for each employee account</li>
+                <li>Limit access based on role (cashier vs manager)</li>
+                <li>Enable CCTV coverage sa POS area</li>
+                <li>Regular audit ng transaction logs</li>
+                <li>Keep backup sa cloud at external drive</li>
+                <li>Install antivirus software</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Inventory Management Tips</h3>
+            <ul>
+                <li>Set reorder points para hindi maubusan</li>
+                <li>Use barcode system for faster checkout</li>
+                <li>Regular physical count vs system count</li>
+                <li>Track slow-moving items for promotions</li>
+                <li>Monitor expiration dates (food/pharma)</li>
+                <li>Categorize by profitability</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Customer Experience</h3>
+            <ul>
+                <li>Train staff for fast, accurate checkout</li>
+                <li>Offer multiple payment options</li>
+                <li>Implement loyalty/rewards program</li>
+                <li>Provide clear, detailed receipts</li>
+                <li>Enable easy return/exchange process</li>
+                <li>Collect customer data for marketing (with consent)</li>
+            </ul>
+        </div>
+        
+        <div class="warning-box">
+            <strong>Common Mistakes to Avoid:</strong>
+            <ul style="margin-top: 8px; margin-left: 18px;">
+                <li>Not backing up data regularly</li>
+                <li>Skipping employee training</li>
+                <li>Ignoring BIR compliance requirements</li>
+                <li>Choosing POS na hindi expandable</li>
+                <li>Not reading support/warranty terms</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>Troubleshooting Guide</h3>
+            <ul>
+                <li><strong>Printer Issues:</strong> Check paper, cables, driver updates</li>
+                <li><strong>Slow System:</strong> Clear cache, check internet, restart</li>
+                <li><strong>Barcode Not Scanning:</strong> Clean scanner, check barcode quality</li>
+                <li><strong>Receipt Not Printing:</strong> Verify printer settings, paper alignment</li>
+                <li><strong>Data Sync Issues:</strong> Check internet connection, contact support</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <strong>2026 Trend Alert:</strong> AI-powered POS systems are becoming popular, offering predictive inventory, automated pricing, at customer behavior analytics para sa smarter business decisions.
+        </div>
+    </div>
+    
+    <div class="footer">
+        © 2026 Filipino POS Systems Guide | Para sa updated info, visit official POS provider websites
+    </div>
+    
+    <script>
+        function showTab(index) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const sections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            sections.forEach((section, i) => {
+                if (i === index) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
